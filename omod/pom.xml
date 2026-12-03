@@ -56,6 +56,13 @@
 			<version>${openMRSVersion}</version>
 			<type>pom</type>
 			<scope>test</scope>
+			<exclusions>
+				<!-- PowerMockMaker is incompatible with mockito 5, used by openmrs-test on Java 17 -->
+				<exclusion>
+					<groupId>org.powermock</groupId>
+					<artifactId>powermock-api-mockito2</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 
 		<dependency>
